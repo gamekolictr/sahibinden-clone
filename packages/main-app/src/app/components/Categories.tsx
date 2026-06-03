@@ -3,9 +3,9 @@
 import { CATEGORIES } from '@sahibinden-clone/shared-utils';
 
 const categoryStats = [
-  { id: 'emlak', count: '125,000+', description: 'Aktif İlan' },
-  { id: 'otosatış', count: '87,500+', description: 'Araç İlanı' },
-  { id: 'diğer', count: '45,000+', description: 'Diğer İlanlar' },
+  { id: 'emlak', count: '71,140+', description: 'Aktif İlan' },
+  { id: 'vasita', count: '93,100+', description: 'Araç İlanı' },
+  { id: 'ikinci-el-sifir', count: '116,500+', description: 'Ürün İlanı' },
 ];
 
 export default function Categories() {
@@ -47,7 +47,7 @@ export default function Categories() {
                       {category.name}
                     </h3>
                     <p className="text-gray-600 mb-4">
-                      En popüler kategori. Hızlı ve güvenli alışveriş.
+                      {category.description}
                     </p>
 
                     {/* Stats */}

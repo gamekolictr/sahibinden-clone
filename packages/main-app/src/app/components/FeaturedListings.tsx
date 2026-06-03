@@ -8,17 +8,19 @@ const mockListings = [
     title: '3+1 Daire, Beşiktaş',
     price: 8500000,
     category: 'emlak',
+    subcategory: 'konut',
     location: 'Beşiktaş, İstanbul',
-    image: '🏢',
+    image: '🏠',
     featured: true,
   },
   {
     id: '2',
     title: '2024 BMW 320i, 0 KM',
     price: 2500000,
-    category: 'otosatış',
+    category: 'vasıta',
+    subcategory: 'otomobil',
     location: 'Ankara',
-    image: '🚗',
+    image: '🚙',
     featured: true,
   },
   {
@@ -26,6 +28,7 @@ const mockListings = [
     title: '4+1 Villa, Çankaya',
     price: 12000000,
     category: 'emlak',
+    subcategory: 'konut',
     location: 'Çankaya, Ankara',
     image: '🏡',
     featured: true,
@@ -34,25 +37,28 @@ const mockListings = [
     id: '4',
     title: '2023 Tesla Model 3, 15.000 KM',
     price: 1800000,
-    category: 'otosatış',
+    category: 'vasıta',
+    subcategory: 'otomobil',
     location: 'İzmir',
-    image: '🔋',
+    image: '🚗',
     featured: true,
   },
   {
     id: '5',
-    title: 'Yeni Mobilya Seti',
+    title: 'Premium Giyim Markası Parçaları',
     price: 15000,
-    category: 'diğer',
+    category: 'ikinci-el-sifir',
+    subcategory: 'giyim',
     location: 'Kadıköy, İstanbul',
-    image: '🛋️',
+    image: '👕',
     featured: true,
   },
   {
     id: '6',
-    title: 'Gaming Setup',
+    title: 'Gaming Setup (RTX 4080)',
     price: 25000,
-    category: 'diğer',
+    category: 'ikinci-el-sifir',
+    subcategory: 'elektronik',
     location: 'Ataşehir, İstanbul',
     image: '💻',
     featured: true,
@@ -69,7 +75,7 @@ export default function FeaturedListings() {
             Öne Çıkan İlanlar
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Bu haftanın en popüler ve yeni eklenen ilanları keşfedin
+            Bu haftanın en popüler ve yeni eklenen ilanlarını keşfedin
           </p>
         </div>
 
@@ -82,63 +88,55 @@ export default function FeaturedListings() {
               className="group"
               style={{ animation: `slideInUp 0.6s ease-out ${(index + 1) * 0.1}s both` }}
             >
-              <sb-card
-                style={{
-                  borderRadius: '0.75rem',
-                  overflow: 'hidden',
-                  boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-                } as React.CSSProperties}
-              >
-                <div className="bg-white rounded-xl overflow-hidden shadow-lg hover-scale transition-all duration-300">
-                  {/* Image */}
-                  <div className="relative h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center overflow-hidden group-hover:from-gray-300 group-hover:to-gray-400 transition-all duration-300">
-                    <span className="text-6xl group-hover:scale-110 transition-transform duration-300">
-                      {listing.image}
-                    </span>
-                    {listing.featured && (
-                      <div className="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                        ⭐ Öne Çıkan
-                      </div>
-                    )}
+              <div className="bg-white rounded-xl overflow-hidden shadow-lg hover-scale transition-all duration-300">
+                {/* Image */}
+                <div className="relative h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center overflow-hidden group-hover:from-gray-300 group-hover:to-gray-400 transition-all duration-300">
+                  <span className="text-6xl group-hover:scale-110 transition-transform duration-300">
+                    {listing.image}
+                  </span>
+                  {listing.featured && (
+                    <div className="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      ⭐ Öne Çıkan
+                    </div>
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="p-4">
+                  {/* Title */}
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-200 line-clamp-2">
+                    {listing.title}
+                  </h3>
+
+                  {/* Location */}
+                  <div className="flex items-center text-gray-600 mb-3">
+                    <svg
+                      className="w-4 h-4 mr-1"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5z" />
+                    </svg>
+                    <span className="text-sm">{listing.location}</span>
                   </div>
 
-                  {/* Content */}
-                  <div className="p-4">
-                    {/* Title */}
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors duration-200 line-clamp-2">
-                      {listing.title}
-                    </h3>
-
-                    {/* Location */}
-                    <div className="flex items-center text-gray-600 mb-3">
-                      <svg
-                        className="w-4 h-4 mr-1"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5z" />
-                      </svg>
-                      <span className="text-sm">{listing.location}</span>
-                    </div>
-
-                    {/* Price */}
-                    <div className="flex items-center justify-between pt-4 border-t">
-                      <span className="text-2xl font-bold text-blue-600">
-                        ₺{formatPrice(listing.price).split('₺')[1]}
-                      </span>
-                      <button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          console.log('Favorite:', listing.id);
-                        }}
-                        className="p-2 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-                      >
-                        ❤️
-                      </button>
-                    </div>
+                  {/* Price */}
+                  <div className="flex items-center justify-between pt-4 border-t">
+                    <span className="text-2xl font-bold text-blue-600">
+                      ₺{formatPrice(listing.price).split('₺')[1]}
+                    </span>
+                    <button
+                      onClick={(e) => {
+                        e.preventDefault();
+                        console.log('Favorite:', listing.id);
+                      }}
+                      className="p-2 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                    >
+                      ❤️
+                    </button>
                   </div>
                 </div>
-              </sb-card>
+              </div>
             </a>
           ))}
         </div>

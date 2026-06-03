@@ -1,9 +1,12 @@
+// Paylaşılan Type Tanımları
+
 export interface Listing {
   id: string;
   title: string;
   description: string;
   price: number;
-  category: 'emlak' | 'otosatış' | 'diğer';
+  category: 'emlak' | 'vasıta' | 'ikinci-el-sifir';
+  subcategory: string;
   imageUrls: string[];
   location: string;
   createdAt: Date;
@@ -26,4 +29,20 @@ export interface SearchResult {
   total: number;
   page: number;
   pageSize: number;
+}
+
+export interface SubCategory {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  count?: number;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  subcategories: SubCategory[];
 }

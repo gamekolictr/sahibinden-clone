@@ -11,18 +11,18 @@ export default function Header() {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
+          <a href="/" className="flex items-center space-x-2 hover:opacity-80 transition-opacity">
             <div className="text-2xl font-bold text-blue-600">🏠</div>
             <span className="text-xl font-bold text-gray-900">SahibindenClone</span>
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-1">
             {CATEGORIES.map((category) => (
               <a
                 key={category.id}
                 href={`/category/${category.id}`}
-                className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200"
+                className="px-4 py-2 text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200 rounded-lg hover:bg-gray-100"
               >
                 {category.icon} {category.name}
               </a>
@@ -71,6 +71,7 @@ export default function Header() {
                 key={category.id}
                 href={`/category/${category.id}`}
                 className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                onClick={() => setIsOpen(false)}
               >
                 {category.icon} {category.name}
               </a>
